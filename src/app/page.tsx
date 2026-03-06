@@ -7,7 +7,7 @@ export default async function Home() {
   const data = await getBayAreaTidesDashboard();
 
   return (
-    <main className="min-h-screen bg-coast-scene">
+    <main className="min-h-screen bg-bay-scene">
       <TideDashboard data={data} />
     </main>
   );

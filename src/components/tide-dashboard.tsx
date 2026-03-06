@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import {
-  Anchor,
-  ArrowUp,
+  Clock3,
   Fish,
+  Info,
   MapPinned,
   MoonStar,
+  Sailboat,
   Shell,
   Waves,
   Zap
@@ -36,324 +37,359 @@ export function TideDashboard({ data }: TideDashboardProps) {
   const [stationKey, setStationKey] = useState<StationKey>("pillar-point");
 
   const station = data.stations[stationKey];
-  const modeTarget = mode === "foraging" ? station.nextNegativeEvent : station.nextHighEvent;
   const leadStation = getLeadStation(data, mode);
+  const modeTarget = mode === "foraging" ? station.nextNegativeEvent : station.nextHighEvent;
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-      <header className="grid gap-6 lg:grid-cols-[1.4fr_0.9fr]">
-        <div className="space-y-4">
-          <div className="inline-flex items-center gap-3 rounded-full border border-slate-300/80 bg-white/75 px-4 py-2 shadow-[0_12px_40px_rgba(15,23,42,0.08)] backdrop-blur">
-            <Waves className="h-4 w-4 text-sky-700" />
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-700">BayAreaTides</span>
-          </div>
-          <div className="max-w-2xl space-y-3">
-            <h1 className="max-w-xl text-4xl font-semibold tracking-[-0.08em] text-slate-950 sm:text-6xl">
-              Hit the flats when the water quits.
-            </h1>
-            <p className="max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-              Track negative lows at Pillar Point and Golden Gate. Flip to crabbing mode when you want the high-water push.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <div className="inline-flex rounded-full border border-slate-300 bg-white/80 p-1 shadow-[0_10px_30px_rgba(15,23,42,0.08)]">
-              <Button
-                className={cn(
-                  "rounded-full px-5",
-                  mode === "foraging"
-                    ? "bg-slate-950 text-white hover:bg-slate-900"
-                    : "bg-transparent text-slate-600 hover:bg-slate-100"
-                )}
-                onClick={() => setMode("foraging")}
-                size="sm"
-                variant="ghost"
-              >
-                <Shell className="mr-2 h-4 w-4" />
-                Foraging
-              </Button>
-              <Button
-                className={cn(
-                  "rounded-full px-5",
-                  mode === "fishing"
-                    ? "bg-slate-950 text-white hover:bg-slate-900"
-                    : "bg-transparent text-slate-600 hover:bg-slate-100"
-                )}
-                onClick={() => setMode("fishing")}
-                size="sm"
-                variant="ghost"
-              >
-                <Fish className="mr-2 h-4 w-4" />
-                Fishing / Crabbing
-              </Button>
-            </div>
-            <p className="text-sm text-slate-500">
-              {mode === "foraging"
-                ? "Chase daylight lows under 0.0 ft."
-                : "Chase the biggest incoming push."}
-            </p>
-          </div>
-        </div>
+    <div className="mx-auto min-h-screen w-full max-w-[1600px] px-6 pb-10 pt-10 lg:px-8 lg:pb-16">
+      <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_456px]">
+        <div className="space-y-10">
+          <section className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start">
+            <div className="max-w-[860px] space-y-8">
+              <div className="inline-flex items-center gap-3 rounded-full bg-[#dce9f4] px-5 py-3 text-[13px] font-extrabold uppercase tracking-[0.24em] text-bay-blue">
+                <Waves className="h-4 w-4" />
+                Bay Area Tides
+              </div>
 
-        <Card className="border-slate-300/80 bg-white/80">
-          <CardHeader>
-            <CardTitle className="text-sm uppercase tracking-[0.24em] text-slate-500">Fastest shot</CardTitle>
-            <CardDescription className="text-base text-slate-700">
-              {leadStation
-                ? `${leadStation.name} lines up first for ${mode === "foraging" ? "a daylight low" : "the next high"}`
-                : "No live tide target yet"}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {leadStation ? (
-              <>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-2xl font-semibold tracking-[-0.06em] text-slate-950">{leadStation.name}</p>
-                    <p className="text-sm text-slate-500">{leadStation.tagline}</p>
-                  </div>
-                  <Badge variant={mode === "foraging" && leadStation.nextSafeWindow?.prime ? "warning" : "secondary"}>
-                    {mode === "foraging" ? "Lead low" : "Lead high"}
-                  </Badge>
-                </div>
-                <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
-                  <CountdownClock
-                    target={(mode === "foraging" ? leadStation.nextNegativeEvent : leadStation.nextHighEvent)?.timestamp ?? null}
-                  />
-                </div>
-                <p className="text-sm text-slate-600">
-                  {describeTarget(mode === "foraging" ? leadStation.nextNegativeEvent : leadStation.nextHighEvent, leadStation)}
+              <div className="space-y-5">
+                <h1 className="max-w-[820px] text-[64px] font-extrabold leading-[0.98] tracking-[-0.07em] text-bay-text sm:text-[82px]">
+                  The Bay is <span className="text-bay-blue">Calling.</span>
+                </h1>
+                <p className="max-w-[820px] text-[25px] leading-[1.5] tracking-[-0.03em] text-bay-body">
+                  Track negative lows at Pillar Point and Golden Gate. Switch modes to optimize your next coastal
+                  adventure.
                 </p>
-              </>
-            ) : (
-              <p className="text-sm text-slate-600">The feed came back empty. Reload when the source wakes up.</p>
-            )}
-          </CardContent>
-        </Card>
-      </header>
+              </div>
 
-      <section className="grid gap-3 lg:grid-cols-2">
-        {data.stationOrder.map((key) => {
-          const item = data.stations[key];
-          const active = key === stationKey;
+              <div className="flex flex-wrap items-center gap-4">
+                <ModeButton active={mode === "foraging"} icon={Shell} label="Foraging" onClick={() => setMode("foraging")} />
+                <ModeButton
+                  active={mode === "fishing"}
+                  icon={Sailboat}
+                  label="Fishing / Crabbing"
+                  onClick={() => setMode("fishing")}
+                />
+              </div>
+            </div>
 
-          return (
+            <FastestShotCard leadStation={leadStation} mode={mode} />
+          </section>
+
+          <section className="space-y-6">
+            <div className="flex flex-wrap gap-3">
+              {data.stationOrder.map((key) => {
+                const item = data.stations[key];
+                const active = stationKey === key;
+
+                return (
+                  <button
+                    className={cn(
+                      "rounded-full border px-5 py-2 text-sm font-bold tracking-[-0.02em] transition",
+                      active
+                        ? "border-bay-mintLine bg-bay-mint text-bay-mintText"
+                        : "border-bay-line bg-white text-bay-body hover:border-[#cfd8e3] hover:text-bay-text"
+                    )}
+                    key={key}
+                    onClick={() => setStationKey(key)}
+                    type="button"
+                  >
+                    {item.name}
+                  </button>
+                );
+              })}
+            </div>
+
             <button
-              className={cn(
-                "rounded-3xl border p-5 text-left transition",
-                active
-                  ? "border-slate-950 bg-slate-950 text-white shadow-[0_18px_60px_rgba(15,23,42,0.18)]"
-                  : "border-slate-300/80 bg-white/75 text-slate-950 hover:border-slate-400 hover:bg-white"
-              )}
-              key={item.key}
-              onClick={() => setStationKey(item.key)}
+              className="grid w-full gap-6 rounded-[2.4rem] border border-bay-mintLine bg-bay-mint px-8 py-7 text-left shadow-panel transition hover:translate-y-[-1px] lg:grid-cols-[minmax(0,1fr)_220px]"
+              onClick={() => setStationKey(station.key)}
               type="button"
             >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className={cn("text-xl font-semibold tracking-[-0.05em]", active ? "text-white" : "text-slate-950")}>
-                    {item.name}
-                  </p>
-                  <p className={cn("mt-1 text-sm", active ? "text-slate-300" : "text-slate-500")}>{item.tagline}</p>
+              <div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <h2 className="text-[33px] font-extrabold tracking-[-0.05em] text-bay-text">{station.name}</h2>
+                  <span className="inline-flex items-center gap-2 text-[20px] font-semibold tracking-[-0.04em] text-[#20b888]">
+                    <span className="h-3 w-3 rounded-full bg-[#20b888]" />
+                    {station.status === "fallback" ? "Fallback" : "Live"}
+                  </span>
                 </div>
-                <Badge className={active ? "bg-white/10 text-white" : ""} variant={item.status === "fallback" ? "warning" : "secondary"}>
-                  {item.status === "fallback" ? "Fallback" : "Live"}
-                </Badge>
+                <p className="mt-3 text-[18px] tracking-[-0.03em] text-[#3c958b]">
+                  {station.tagline.toLowerCase()} • {station.resolvedStationName}
+                </p>
               </div>
-              <p className={cn("mt-4 text-sm leading-6", active ? "text-slate-200" : "text-slate-600")}>{item.description}</p>
-              <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
-                <span className={active ? "text-white" : "text-slate-700"}>
-                  {mode === "foraging"
-                    ? describeWindowChip(item.nextSafeWindow)
-                    : describeEventChip(item.nextHighEvent, item.timeZone)}
-                </span>
-                <span className={active ? "text-slate-300" : "text-slate-500"}>
-                  {item.currentHeight !== null ? `Now ${item.currentHeight.toFixed(2)} ft` : "No live waterline"}
-                </span>
+              <div className="self-center text-right">
+                <p className="text-[14px] font-extrabold uppercase tracking-[0.22em] text-[#66c2b8]">Waterline now</p>
+                <p className="mt-1 text-[40px] font-extrabold tracking-[-0.06em] text-bay-mintText">
+                  {station.currentHeight !== null ? station.currentHeight.toFixed(2) : "--"}
+                  <span className="ml-1 text-[23px]">FT</span>
+                </p>
               </div>
             </button>
-          );
-        })}
-      </section>
+          </section>
 
-      <section className="grid gap-6 lg:grid-cols-[1.5fr_0.85fr]">
-        <Card className="border-slate-300/80 bg-white/80">
-          <CardHeader className="gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <CardTitle className="text-3xl font-semibold tracking-[-0.08em] text-slate-950">{station.name}</CardTitle>
-              <CardDescription className="mt-2 text-base text-slate-600">
-                {mode === "foraging"
-                  ? "Blue bands mark daylight windows under 0.0 ft. Yellow bands mark prime water under -1.0 ft."
-                  : "Track the swell curve and line up the next high push."}
-              </CardDescription>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="secondary">
-                <MapPinned className="mr-1 h-3.5 w-3.5" />
-                {station.resolvedStationName}
-              </Badge>
-              <Badge variant={station.source === "noaa" ? "secondary" : "default"}>
-                {station.source === "noaa" ? "NOAA feed" : station.source === "tides-near-me" ? "Tides Near Me feed" : "No feed"}
-              </Badge>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-5">
-            <div className="grid gap-3 md:grid-cols-3">
-              <MetricCard
-                icon={mode === "foraging" ? MoonStar : ArrowUp}
-                label={mode === "foraging" ? "Next negative low" : "Next high tide"}
-                value={modeTarget ? formatEventTime(modeTarget, station.timeZone) : "No target"}
-                detail={modeTarget ? `${modeTarget.height.toFixed(2)} ft` : "The horizon stays flat"}
-              />
-              <MetricCard
-                icon={Zap}
-                label={mode === "foraging" ? "Next safe window" : "Highest high in range"}
-                value={
-                  mode === "foraging"
-                    ? station.nextSafeWindow
-                      ? formatWindowTime(station.nextSafeWindow, station.timeZone)
-                      : "No daylight low"
-                    : station.highestHigh
-                      ? formatEventTime(station.highestHigh, station.timeZone)
-                      : "No high tide"
-                }
-                detail={
-                  mode === "foraging"
-                    ? station.nextSafeWindow
-                      ? `${station.nextSafeWindow.minHeight.toFixed(2)} ft at the floor`
-                      : "Wait for the next cycle"
-                    : station.highestHigh
-                      ? `${station.highestHigh.height.toFixed(2)} ft peak`
-                      : "The feed stayed empty"
-                }
-              />
-              <MetricCard
-                icon={Anchor}
-                label="Waterline now"
-                value={station.currentHeight !== null ? `${station.currentHeight.toFixed(2)} ft` : "No live read"}
-                detail={station.sourceUrl ? "Open source" : "No source link"}
-                href={station.sourceUrl ?? undefined}
-              />
-            </div>
+          <Card className="overflow-hidden rounded-[2.2rem] border-bay-line bg-white">
+            <CardHeader className="gap-10 px-10 pb-0 pt-10 lg:flex-row lg:items-start lg:justify-between">
+              <div className="max-w-[420px] space-y-5">
+                <CardTitle className="text-[27px] font-extrabold tracking-[-0.05em] text-bay-text">
+                  Detailed Forecast
+                </CardTitle>
+                <CardDescription className="text-[18px] leading-[1.55] tracking-[-0.03em] text-bay-body">
+                  {mode === "foraging"
+                    ? "Blue bands mark daylight windows under 0.0 ft. Yellow bands mark prime water under -1.0 ft."
+                    : "Track the swell curve and line up the next high push."}
+                </CardDescription>
+              </div>
 
-            <div className="rounded-[2rem] border border-slate-200 bg-slate-50/80 p-3 sm:p-5">
-              <TideChart mode={mode} station={station} />
-            </div>
-          </CardContent>
-        </Card>
-
-        <div className="grid gap-6">
-          <Card className="border-slate-300/80 bg-white/80">
-            <CardHeader>
-              <CardTitle className="text-lg text-slate-950">{mode === "foraging" ? "Foraging windows" : "Upcoming highs"}</CardTitle>
-              <CardDescription className="text-sm text-slate-600">
-                {mode === "foraging" ? "Move on the blue, sprint on the yellow." : "Hit the rail before the crest."}
-              </CardDescription>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <MetricChip
+                  accent="blue"
+                  icon={mode === "foraging" ? MoonStar : Fish}
+                  label={mode === "foraging" ? "Next neg low" : "Next high tide"}
+                  value={modeTarget ? formatCompactEvent(modeTarget, station.timeZone) : "No target"}
+                  detail={modeTarget ? `${modeTarget.height.toFixed(2)} ft` : "The horizon stayed flat"}
+                />
+                <MetricChip
+                  accent="yellow"
+                  icon={Zap}
+                  label={mode === "foraging" ? "Safe window" : "Best high"}
+                  value={
+                    mode === "foraging"
+                      ? station.nextSafeWindow
+                        ? formatWindowValue(station.nextSafeWindow, station.timeZone)
+                        : "No daylight low"
+                      : station.highestHigh
+                        ? formatCompactEvent(station.highestHigh, station.timeZone)
+                        : "No peak loaded"
+                  }
+                  detail={
+                    mode === "foraging"
+                      ? station.nextSafeWindow
+                        ? `${station.nextSafeWindow.minHeight.toFixed(2)} ft @ floor`
+                        : "Wait for the next cycle"
+                      : station.highestHigh
+                        ? `${station.highestHigh.height.toFixed(2)} ft peak`
+                        : "The feed stayed empty"
+                  }
+                />
+              </div>
             </CardHeader>
-            <CardContent className="space-y-3">
-              {mode === "foraging"
-                ? station.safeWindows.slice(0, 5).map((window) => (
-                    <WindowRow key={window.start} station={station} window={window} />
-                  ))
-                : station.upcomingEvents
-                    .filter((event) => event.kind === "H")
-                    .slice(0, 5)
-                    .map((event) => <EventRow event={event} key={event.timestamp} station={station} />)}
-              {mode === "foraging" && station.safeWindows.length === 0 ? (
-                <p className="text-sm text-slate-500">No daylight low opens inside the next 30 days.</p>
-              ) : null}
-              {mode === "fishing" && station.upcomingEvents.filter((event) => event.kind === "H").length === 0 ? (
-                <p className="text-sm text-slate-500">No high tide landed inside the loaded horizon.</p>
-              ) : null}
+
+            <CardContent className="px-8 pb-8 pt-8 sm:px-10 sm:pb-10">
+              <div className="rounded-[2rem] border border-bay-lineSoft bg-[#fbfcfe] p-4 sm:p-5">
+                <TideChart mode={mode} station={station} />
+              </div>
             </CardContent>
           </Card>
+        </div>
 
-          <Card className="border-slate-300/80 bg-white/80">
-            <CardHeader>
-              <CardTitle className="text-lg text-slate-950">Feed notes</CardTitle>
-              <CardDescription className="text-sm text-slate-600">Stay honest about the data path.</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
-                <p className="font-medium text-slate-950">{station.source === "noaa" ? "NOAA drives this station." : "The live feed drives this station."}</p>
-                <p className="mt-1">
-                  {station.usedAlternateStation
-                    ? `The app jumped through ${station.fallbackChain.join(" -> ")} to keep a live chart on screen.`
-                    : "The primary station feed answered cleanly."}
-                </p>
+        <aside className="grid content-start gap-6">
+          <WindowsCard mode={mode} station={station} />
+
+          <Card className="rounded-[2rem] border-bay-line bg-white">
+            <CardHeader className="px-8 pb-0 pt-8">
+              <div className="flex items-center gap-4">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#eef2f7] text-[#8e9bb0]">
+                  <Info className="h-5 w-5" />
+                </span>
+                <CardTitle className="text-[24px] font-extrabold tracking-[-0.05em] text-bay-text">Feed Notes</CardTitle>
               </div>
-              {station.notes.map((note) => (
-                <p className="text-sm leading-6 text-slate-600" key={note}>
-                  {note}
+            </CardHeader>
+            <CardContent className="px-8 pb-8 pt-8">
+              <div className="relative rounded-[2rem] border border-[#cfe1ef] bg-[#e9f2fb] px-6 py-5">
+                <p className="text-[18px] font-extrabold tracking-[-0.04em] text-[#163e70]">
+                  {station.source === "noaa" ? "NOAA drives this station." : "The live feed drives this station."}
                 </p>
-              ))}
-              <p className="text-xs uppercase tracking-[0.18em] text-slate-400">
-                Refreshed {new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short" }).format(new Date(data.generatedAt))}
+                <p className="mt-2 max-w-[300px] text-[15px] leading-8 tracking-[-0.02em] text-[#3681c4]">
+                  {station.notes[0] ?? "The primary station feed answered cleanly. Data is verified and current."}
+                </p>
+                <span className="absolute bottom-4 right-4 inline-flex h-16 w-16 items-center justify-center rounded-full border border-bay-line bg-white text-bay-navy shadow-panel">
+                  <MoonStar className="h-8 w-8" />
+                </span>
+              </div>
+              <p className="mt-10 text-center text-[12px] font-extrabold uppercase tracking-[0.22em] text-[#c0cad8]">
+                Refreshed {new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(data.generatedAt))}
               </p>
             </CardContent>
           </Card>
-        </div>
-      </section>
+        </aside>
+      </div>
+
+      <nav className="mt-14 flex items-center justify-center gap-10 text-[#afb6c2]">
+        <MoonStar className="h-7 w-7" />
+        <Sailboat className="h-7 w-7" />
+        <Fish className="h-7 w-7" />
+        <Waves className="h-7 w-7" />
+      </nav>
     </div>
   );
 }
 
-function MetricCard({
+function FastestShotCard({
+  leadStation,
+  mode
+}: {
+  leadStation: StationDashboard | undefined;
+  mode: TideMode;
+}) {
+  const event = mode === "foraging" ? leadStation?.nextNegativeEvent ?? null : leadStation?.nextHighEvent ?? null;
+
+  return (
+    <Card className="rounded-[2.2rem] border-bay-line bg-white px-8 py-7">
+      <CardHeader className="p-0">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-[14px] font-extrabold uppercase tracking-[0.22em] text-[#8696b0]">Fastest shot</p>
+            <h3 className="mt-3 text-[28px] font-extrabold tracking-[-0.05em] text-bay-text">
+              {leadStation?.name ?? "No station"}
+            </h3>
+            <p className="mt-2 text-[18px] tracking-[-0.03em] text-[#8e9bb0]">
+              {mode === "foraging" ? "Next daylight low" : "Next high tide"}
+            </p>
+          </div>
+          <Badge className="px-4 py-2 text-[13px] font-extrabold uppercase tracking-[0.02em]" variant="secondary">
+            {mode === "foraging" ? "Lead low" : "Lead high"}
+          </Badge>
+        </div>
+      </CardHeader>
+      <CardContent className="p-0 pt-8">
+        <CountdownClock target={event?.timestamp ?? null} />
+        <p className="mt-5 flex items-center gap-3 text-[15px] tracking-[-0.02em] text-[#95a3bb]">
+          <Clock3 className="h-4 w-4 fill-current" />
+          {leadStation && event ? describeTarget(event, leadStation) : "The loaded horizon does not show a target tide yet."}
+        </p>
+      </CardContent>
+    </Card>
+  );
+}
+
+function ModeButton({
+  active,
+  icon: Icon,
+  label,
+  onClick
+}: {
+  active: boolean;
+  icon: typeof Shell;
+  label: string;
+  onClick: () => void;
+}) {
+  return (
+    <Button
+      className={cn(
+        "h-[64px] gap-3 rounded-full border px-7 text-[18px] font-extrabold tracking-[-0.03em] shadow-none",
+        active
+          ? "border-bay-navy bg-bay-navy text-white hover:bg-[#0b1738]"
+          : "border-bay-line bg-white text-[#364b68] hover:bg-[#fbfcfd]"
+      )}
+      onClick={onClick}
+      variant={active ? "default" : "outline"}
+    >
+      <Icon className="h-5 w-5" />
+      {label}
+    </Button>
+  );
+}
+
+function MetricChip({
+  accent,
+  icon: Icon,
   label,
   value,
-  detail,
-  icon: Icon,
-  href
+  detail
 }: {
+  accent: "blue" | "yellow";
+  icon: typeof MoonStar;
   label: string;
   value: string;
   detail: string;
-  icon: typeof Waves;
-  href?: string;
 }) {
-  const content = (
-    <div className="rounded-[1.5rem] border border-slate-200 bg-white px-4 py-4">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{label}</p>
-        <Icon className="h-4 w-4 text-slate-500" />
-      </div>
-      <p className="mt-4 text-2xl font-semibold tracking-[-0.06em] text-slate-950">{value}</p>
-      <p className="mt-2 text-sm text-slate-500">{detail}</p>
-    </div>
-  );
-
-  if (!href) {
-    return content;
-  }
+  const accentClass =
+    accent === "blue"
+      ? "border-[#dfe8f2] bg-[#f5f8fc] text-bay-text [&_.eyebrow]:text-[#90a0b9] [&_.icon]:text-bay-blue [&_.detail]:text-[#8fa0bb]"
+      : "border-bay-yellowLine bg-bay-yellow text-bay-text [&_.eyebrow]:text-bay-yellowText [&_.icon]:text-bay-yellowText [&_.detail]:text-[#db9b39]";
 
   return (
-    <a className="block transition hover:-translate-y-0.5" href={href} rel="noreferrer" target="_blank">
-      {content}
-    </a>
+    <div className={cn("min-w-[258px] rounded-[2rem] border px-6 py-7", accentClass)}>
+      <p className="eyebrow text-[13px] font-extrabold uppercase tracking-[0.16em]">{label}</p>
+      <div className="mt-3 flex items-start gap-4">
+        <Icon className="icon mt-1 h-6 w-6" />
+        <div>
+          <p className="text-[18px] font-extrabold tracking-[-0.04em]">{value}</p>
+          <p className="detail mt-1 text-[15px] tracking-[-0.02em]">{detail}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WindowsCard({ mode, station }: { mode: TideMode; station: StationDashboard }) {
+  const highEvents = station.upcomingEvents.filter((event) => event.kind === "H").slice(0, 4);
+
+  return (
+    <Card className="rounded-[2rem] border-bay-line bg-white">
+      <CardHeader className="px-8 pb-0 pt-8">
+        <div className="flex items-center gap-4">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-bay-blue">
+            <MapPinned className="h-6 w-6" />
+          </span>
+          <div>
+            <CardTitle className="text-[24px] font-extrabold tracking-[-0.05em] text-bay-text">
+              {mode === "foraging" ? "Foraging Windows" : "High Tide Windows"}
+            </CardTitle>
+            <CardDescription className="mt-3 text-[15px] tracking-[-0.02em] text-[#8e9bb0]">
+              {mode === "foraging" ? "Move on the blue, sprint on the yellow." : "Move before the crest breaks."}
+            </CardDescription>
+          </div>
+        </div>
+      </CardHeader>
+      <CardContent className="space-y-4 px-8 pb-8 pt-8">
+        {mode === "foraging"
+          ? station.safeWindows.slice(0, 4).map((window) => <WindowRow key={window.start} station={station} window={window} />)
+          : highEvents.map((event) => <EventRow event={event} key={event.timestamp} station={station} />)}
+        {mode === "foraging" && station.safeWindows.length === 0 ? (
+          <p className="rounded-[1.75rem] border border-bay-line bg-[#f8fafc] px-5 py-6 text-[15px] text-bay-body">
+            No daylight low opens inside the next 30 days.
+          </p>
+        ) : null}
+        {mode === "fishing" && highEvents.length === 0 ? (
+          <p className="rounded-[1.75rem] border border-bay-line bg-[#f8fafc] px-5 py-6 text-[15px] text-bay-body">
+            No high tide landed inside the loaded horizon.
+          </p>
+        ) : null}
+      </CardContent>
+    </Card>
   );
 }
 
 function WindowRow({ station, window }: { station: StationDashboard; window: TideWindow }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
+    <div className="flex items-start justify-between gap-4 rounded-[2rem] border border-bay-line bg-[#f5f7fb] px-5 py-5">
       <div>
-        <p className="text-sm font-medium text-slate-950">{formatWindowTime(window, station.timeZone)}</p>
-        <p className="mt-1 text-sm text-slate-500">
-          Floor {window.minHeight.toFixed(2)} ft · {window.durationHours.toFixed(1)}h
+        <p className="text-[18px] font-extrabold tracking-[-0.04em] text-bay-text">
+          {formatWindowValue(window, station.timeZone)}
+        </p>
+        <p className="mt-2 text-[15px] tracking-[-0.02em] text-[#8fa0bb]">
+          Floor {window.minHeight.toFixed(2)} ft • {window.durationHours.toFixed(1)}h
         </p>
       </div>
-      <Badge variant={window.prime ? "warning" : "secondary"}>{window.prime ? "Prime" : "Safe"}</Badge>
+      <span className="rounded-full bg-[#e8faf2] px-4 py-2 text-[13px] font-extrabold text-[#0fa669]">
+        {window.prime ? "Prime" : "Safe"}
+      </span>
     </div>
   );
 }
 
 function EventRow({ event, station }: { event: TideEvent; station: StationDashboard }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
+    <div className="flex items-start justify-between gap-4 rounded-[2rem] border border-bay-line bg-[#f5f7fb] px-5 py-5">
       <div>
-        <p className="text-sm font-medium text-slate-950">{formatEventTime(event, station.timeZone)}</p>
-        <p className="mt-1 text-sm text-slate-500">{event.height.toFixed(2)} ft peak</p>
+        <p className="text-[18px] font-extrabold tracking-[-0.04em] text-bay-text">
+          {formatCompactEvent(event, station.timeZone)}
+        </p>
+        <p className="mt-2 text-[15px] tracking-[-0.02em] text-[#8fa0bb]">{event.height.toFixed(2)} ft peak</p>
       </div>
-      <Badge variant="secondary">{event.daylight ? "Daylight" : "Dark"}</Badge>
+      <span className="rounded-full bg-[#edf7ff] px-4 py-2 text-[13px] font-extrabold text-bay-blue">
+        {event.daylight ? "Daylight" : "Dark"}
+      </span>
     </div>
   );
 }
@@ -361,13 +397,7 @@ function EventRow({ event, station }: { event: TideEvent; station: StationDashbo
 function getLeadStation(data: BayAreaTidesDashboard, mode: TideMode) {
   return data.stationOrder
     .map((key) => data.stations[key])
-    .filter((station) => {
-      if (mode === "foraging") {
-        return Boolean(station.nextNegativeEvent);
-      }
-
-      return Boolean(station.nextHighEvent);
-    })
+    .filter((station) => (mode === "foraging" ? Boolean(station.nextNegativeEvent) : Boolean(station.nextHighEvent)))
     .sort((left, right) => {
       const leftTarget = mode === "foraging" ? left.nextNegativeEvent : left.nextHighEvent;
       const rightTarget = mode === "foraging" ? right.nextNegativeEvent : right.nextHighEvent;
@@ -375,64 +405,48 @@ function getLeadStation(data: BayAreaTidesDashboard, mode: TideMode) {
     })[0];
 }
 
-function formatEventTime(event: TideEvent, timeZone: string) {
+function formatCompactEvent(event: TideEvent, timeZone: string) {
   return new Intl.DateTimeFormat("en-US", {
     weekday: "short",
+    month: "short",
+    day: "numeric",
     hour: "numeric",
     minute: "2-digit",
     hour12: true,
-    month: "short",
-    day: "numeric",
     timeZone
   }).format(new Date(event.timestamp));
 }
 
-function formatWindowTime(window: TideWindow, timeZone: string) {
-  const start = new Date(window.start);
-  const end = new Date(window.end);
-  const startLabel = new Intl.DateTimeFormat("en-US", {
+function formatWindowValue(window: TideWindow, timeZone: string) {
+  const start = new Intl.DateTimeFormat("en-US", {
     month: "short",
     day: "numeric",
     hour: "numeric",
     minute: "2-digit",
     hour12: true,
     timeZone
-  }).format(start);
-  const endLabel = new Intl.DateTimeFormat("en-US", {
+  }).format(new Date(window.start));
+
+  const end = new Intl.DateTimeFormat("en-US", {
     hour: "numeric",
     minute: "2-digit",
     hour12: true,
     timeZone
-  }).format(end);
+  }).format(new Date(window.end));
 
-  return `${startLabel} -> ${endLabel}`;
+  return `${start} – ${end}`;
 }
 
-function describeTarget(event: TideEvent | null, station: StationDashboard) {
-  if (!event) {
-    return "The loaded horizon does not show a target tide yet.";
-  }
-
-  return `${formatEventTime(event, station.timeZone)} · ${event.height.toFixed(2)} ft · ${event.daylight ? "daylight" : "dark water"}`;
-}
-
-function describeWindowChip(window: TideWindow | null) {
-  if (!window) {
-    return "No daylight low";
-  }
-
-  return window.prime ? "Prime daylight low" : "Safe daylight low";
-}
-
-function describeEventChip(event: TideEvent | null, timeZone: string) {
-  if (!event) {
-    return "No upcoming high";
-  }
-
-  return `Next high ${new Intl.DateTimeFormat("en-US", {
+function describeTarget(event: TideEvent, station: StationDashboard) {
+  const time = new Intl.DateTimeFormat("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
     hour: "numeric",
     minute: "2-digit",
     hour12: true,
-    timeZone
-  }).format(new Date(event.timestamp))}`;
+    timeZone: station.timeZone
+  }).format(new Date(event.timestamp));
+
+  return `${time} • ${event.height.toFixed(2)} ft`;
 }

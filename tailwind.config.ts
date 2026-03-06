@@ -10,12 +10,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        sage: "#7D8E7E",
-        earth: "#4B3D33",
-        cream: "#F5F5DC",
-        soil: "#6A503E",
-        moss: "#A0B29B",
-        shade: "#2A3540"
+        bay: {
+          bg: "#f2f4f8",
+          card: "#ffffff",
+          line: "#dde4ee",
+          lineSoft: "#eaf0f6",
+          text: "#0b132b",
+          body: "#64748f",
+          muted: "#91a0b8",
+          blue: "#1296e2",
+          blueSoft: "#dcedfb",
+          mint: "#e9f6f1",
+          mintLine: "#bceadb",
+          mintText: "#0a8f82",
+          yellow: "#fff6dc",
+          yellowLine: "#f0d980",
+          yellowText: "#df9012",
+          navy: "#08132c",
+          success: "#10b981"
+        }
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -23,11 +36,7 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)"
       },
       boxShadow: {
-        organic: "0 10px 25px -12px rgba(75, 61, 51, 0.45)"
-      },
-      backgroundImage: {
-        "organic-grid":
-          "linear-gradient(rgba(125,142,126,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(125,142,126,0.12) 1px, transparent 1px)"
+        panel: "0 2px 4px rgba(15, 23, 42, 0.02), 0 18px 40px rgba(148, 163, 184, 0.12)"
       }
     }
   },

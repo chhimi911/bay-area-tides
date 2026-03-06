@@ -3,44 +3,31 @@
 @tailwind utilities;
 
 :root {
-  --radius: 1.1rem;
-  --background: 210 40% 98%;
-  --foreground: 222 47% 11%;
-  --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
-  --border: 215 27% 84%;
-  --muted: 213 27% 93%;
-  --muted-foreground: 215 16% 42%;
+  --radius: 1.85rem;
 }
 
 * {
-  @apply border-slate-200;
+  @apply border-bay-line;
 }
 
 body {
   font-family: var(--font-sans), sans-serif;
-  color: rgb(15 23 42);
-  background:
-    radial-gradient(circle at 20% 0%, rgba(14, 165, 233, 0.15), transparent 28%),
-    radial-gradient(circle at 85% 15%, rgba(251, 191, 36, 0.16), transparent 22%),
-    linear-gradient(180deg, #f8fafc 0%, #eef6fb 42%, #f7fafc 100%);
+  color: #0b132b;
+  background: #f2f4f8;
 }
 
 a {
   color: inherit;
 }
 
-.bg-coast-base {
-  background:
-    radial-gradient(circle at top left, rgba(14, 165, 233, 0.14), transparent 24%),
-    linear-gradient(180deg, #f8fafc 0%, #f1f5f9 48%, #f8fafc 100%);
+.bg-bay-base {
+  background: #f2f4f8;
 }
 
-.bg-coast-scene {
+.bg-bay-scene {
   background:
-    radial-gradient(circle at 10% 15%, rgba(14, 165, 233, 0.18), transparent 26%),
-    radial-gradient(circle at 80% 0%, rgba(251, 191, 36, 0.18), transparent 20%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(248, 250, 252, 0.94));
+    radial-gradient(circle at 0% 0%, rgba(18, 150, 226, 0.04), transparent 22%),
+    linear-gradient(180deg, #f2f4f8 0%, #f2f4f8 100%);
 }
 
 [data-recharts-tooltip-wrapper] {
@@ -49,4 +36,8 @@ a {
 
 .font-mono {
   font-family: var(--font-mono), monospace;
+}
+
+.timer-shadow {
+  text-shadow: 2px 2px 0 rgba(11, 19, 43, 0.14);
 }

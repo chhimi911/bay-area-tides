@@ -30,7 +30,7 @@ export function CountdownClock({ target }: CountdownClockProps) {
   const prefix = days > 0 ? `${String(days).padStart(2, "0")}:` : "";
 
   return (
-    <span className="font-mono text-4xl font-semibold tracking-[-0.08em] text-slate-950 sm:text-6xl">
+    <span className="timer-shadow font-mono text-[3.1rem] font-bold tracking-[-0.12em] text-bay-text sm:text-[4.4rem]">
       {prefix}
       {String(hours).padStart(2, "0")}:{String(minutes).padStart(2, "0")}:{String(seconds).padStart(2, "0")}
     </span>
